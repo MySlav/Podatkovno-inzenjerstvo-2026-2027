@@ -9,16 +9,17 @@ Za svaku vježbu postoji zasebna mapa s materijalima: Jupyter bilježnice, SQL s
 | Mapa | Tema | Okruženje |
 |---|---|---|
 | [`EX_5/`](EX_5/) | Dimenzijsko modeliranje: star shema, snowflake i SCD | Jupyter pod |
-| [`EX_6/`](EX_6/) | Nedostajuće vrijednosti i ekstremne vrijednosti (outlieri) | Jupyter pod |
+| [`EX_6/`](EX_6/) | Osnove SQL-a u PostgreSQL-u | SQL pod |
+| [`EX_7/`](EX_7/) | Nedostajuće vrijednosti i ekstremne vrijednosti (outlieri) | Jupyter pod |
 
-Nove vježbe dodavat će se tijekom semestra u nove mape (`EX_7/`, `EX_8/` …), pa prije svake vježbe povucite najnoviju verziju (vidi dolje).
+Nove vježbe dodavat će se tijekom semestra u nove mape (`EX_8/`, `EX_9/` …), pa prije svake vježbe povucite najnoviju verziju (vidi dolje).
 
 ## Struktura repozitorija
 
 ```
 Podatkovno-inzenjerstvo-2026-2027/
 ├─ README.md            ← ova datoteka
-├─ okruzenje/           ← YAML datoteke za Podman podove (Jupyter, kasnije i SQL)
+├─ okruzenje/           ← YAML datoteke za Podman podove (Jupyter i SQL)
 └─ EX_n/                ← jedna mapa po vježbi
    ├─ README.md         ← upute za tu vježbu
    ├─ *.ipynb, *.sql, *.py …  ← bilježnice, SQL skripte i drugi kod (ovisno o vježbi)
@@ -41,7 +42,7 @@ Pod ima vlastiti disk (volumen), pa se repozitorij klonira **unutar Jupytera**, 
    Ako ste klonirali bez `cd` pa mapu ne vidite, premjestite je: `mv /Podatkovno-inzenjerstvo-2026-2027 /opt/notebooks/`.
 4. U pregledniku datoteka pojavit će se mapa `Podatkovno-inzenjerstvo-2026-2027`. Otvorite mapu vježbe i pratite njezin README.
 
-Za vježbe sa SQL-om skripte otvarate u alatu koji ta vježba navodi (npr. pgAdmin). Kako ih prenijeti, piše u README-u te vježbe.
+Za vježbe sa SQL-om repozitorij ne morate klonirati: skripte otvarate u pgAdminu (SQL pod), a najjednostavnije ih je kopirati s GitHuba (**Copy raw file**). Detalji su u README-u te vježbe.
 
 ## Prije svake vježbe: povlačenje novosti
 

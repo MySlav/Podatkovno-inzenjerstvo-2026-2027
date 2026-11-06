@@ -1,62 +1,85 @@
-# Vježba 6 – Nedostajuće vrijednosti i ekstremne vrijednosti (outlieri)
+# Vježba 6 – Osnove SQL-a u PostgreSQL-u
 
-Vezano uz predavanje: **2. prezentacija – Rad s nedostajućim podacima** (kvaliteta podataka, nedostajuće vrijednosti, ekstremne vrijednosti).
-Trajanje: 90 minuta. Okruženje: [Jupyter pod](../okruzenje/README.md).
+Vezano uz predavanja: **4. prezentacija – SQL osnove** i **5. prezentacija – Napredni SQL (JOIN, skupovni operatori, podupiti)**.
+Okruženje: [SQL pod](../okruzenje/README.md#pokretanje-sql-poda) (PostgreSQL 18 + pgAdmin 4), baza **`transactional`** (web-trgovina).
 
 ## Nakon vježbe znat ćete
 
-* brzo pregledati tablicu (`info`, `describe`, `isna`, `duplicated`, `value_counts`) i prepoznati koja je dimenzija kvalitete podataka narušena,
-* iz podataka procijeniti je li nedostajanje MCAR ili MAR (udio nedostajućih vrijednosti po skupinama),
-* odabrati između brisanja i imputacije (srednja vrijednost, medijan, mod, konstanta, imputacija po skupini, indikator nedostajanja) i izbjeći curenje podataka,
-* popunjavati vremenske nizove (`ffill`, `bfill`, `interpolate`) unutar svake serije,
-* otkriti ekstremne vrijednosti (IQR, Z-vrijednost, kutijasti dijagram) i odlučiti je li riječ o pogrešci ili stvarnoj vrijednosti,
-* napisati funkciju za čišćenje podataka (korak Bronze → Silver s vježbe 4) s obrazloženjem svake odluke.
+* napisati upit sa `SELECT`, `FROM`, `WHERE`, `ORDER BY` i `LIMIT` te dati stupcima nove nazive (`AS`),
+* kombinirati uvjete (`AND`, `OR`, `NOT`, zagrade) i koristiti `LIKE`, `ILIKE`, `IN`, `BETWEEN` i `IS NULL`,
+* izračunati sažetke s agregatnim funkcijama (`COUNT`, `SUM`, `AVG`, `MIN`, `MAX`), grupirati s `GROUP BY` i filtrirati grupe s `HAVING`,
+* spojiti dvije ili tri tablice (`JOIN`, `LEFT JOIN`) i pronaći retke bez para,
+* koristiti jednostavne podupite i skupovne operatore (`UNION`, `INTERSECT`, `EXCEPT`).
 
 ## Sadržaj mape
 
-| Datoteka / mapa | Opis |
+| Datoteka | Opis |
 |---|---|
-| `EX_6_Nedostajuce_vrijednosti_i_outlieri.ipynb` | bilježnica s teorijom, demo kodom i zadacima |
-| `provjere.py` | provjere zadataka koje bilježnica poziva u ćelijama ✅ (ne treba je otvarati ni mijenjati) |
-| `podaci/titanic/train.csv`, `test.csv` | putnici Titanica |
-| `podaci/air-quality-data-in-india/city_day.csv` | dnevna kvaliteta zraka u 26 indijskih gradova, 2015.–2020. |
-| `podaci/cars.csv` | tehnički podaci i cijene automobila |
-| `slike/` | dijagrami metoda obrade nedostajućih vrijednosti |
+| `EX_6_priprema.sql` | stvara funkciju `provjeri` u bazi `transactional` – pokrenite **jednom** prije zadataka |
+| `EX_6_zadaci.sql` | pokazni primjeri i zadaci, po cjelinama |
+| `EX_6_primjeri_s_prezentacije.sql` | svi upiti s prezentacije, redom – za ponavljanje |
 
 ## Kako krenuti
 
-1. Povucite novosti (`git pull`) – vidi [glavni README](../README.md#prije-svake-vježbe-povlačenje-novosti).
-2. Otvorite `EX_6_Nedostajuce_vrijednosti_i_outlieri.ipynb` i odmah ga spremite kao **`EX_6_moj_rad.ipynb`** (File → Save Notebook As…).
-3. Pokrenite ćelije cjeline 0 – instaliraju biblioteku `missingno` i učitavaju podatke.
-4. Ćelije pokrećite redom. Upute su u bilježnici:
-   * 📖 teorija (s brojem slajda s predavanja),
-   * ▶️ demo,
-   * 🧩 zadatak – zamijenite `...` svojim kodom,
-   * ✅ provjera – ispisuje ✅ ili objašnjava što ne valja,
-   * ✏️ odgovor u markdown ćeliji,
-   * ⭐ dodatni zadatak.
+1. **Pokrenite SQL pod**: Podman Desktop → **Pods** → `postgres-pgadmin-pod` → **Start**.
+   Ako ga još nemate, upute su u [`okruzenje/README.md`](../okruzenje/README.md#pokretanje-sql-poda).
+2. Otvorite **pgAdmin** na <http://localhost:8081> (prijava `admin@admin.com` / `admin`).
+   Servers → *Algebra Bernays - Data Engineering* (lozinka baze: `mypassword`) → Databases → **`transactional`** → desni klik → **Query Tool**.
+3. **Priprema (jednom):** na GitHubu otvorite [`EX_6_priprema.sql`](EX_6_priprema.sql) → gumb **Copy raw file** (iznad koda) →
+   zalijepite u Query Tool → **F5**. Mora se ispisati `✅ Funkcija provjeri je spremna.`
+4. **Zadaci:** na isti način kopirajte [`EX_6_zadaci.sql`](EX_6_zadaci.sql) u (novi) Query Tool i odmah ga spremite kao
+   **`EX_6_zadaci_moj_rad.sql`** (ikona diskete → Save As). Datoteka se sprema u pgAdmin (volumen poda) i ostaje i nakon ponovnog pokretanja.
+
+> Repozitorij ne treba klonirati za ovu vježbu – pgAdmin radi u pregledniku, pa je kopiranje skripte s GitHuba najbrže.
+> Tko radi s klonom repozitorija na računalu, skriptu može otvoriti i u pgAdminu: Query Tool → **Open File** → ikona **Upload**.
+
+## Kako rješavati zadatke
+
+* **▶️ PRIMJER** – označite upit mišem i pritisnite **F5**. F5 bez oznake izvršava cijelu skriptu.
+* **🧩 ZADATAK** – svoj upit napišite između `$$` i `$$`:
+  ```sql
+  SELECT provjeri('2.3', $$
+
+      SELECT first_name, last_name, email
+      FROM customer
+      WHERE phone IS NULL
+
+  $$);
+  ```
+  * samo rezultat: označite **samo svoj upit** (retke između `$$` i `$$`) → F5,
+  * provjera: označite **cijeli blok** od `SELECT provjeri(` do `$$);` → F5.
+* Provjera ispisuje `✅ točno`, `❌` s objašnjenjem (krivi broj redaka, krive vrijednosti, greška u upitu) ili `🟡` ako su retci točni, ali redoslijed nije.
+  Nazivi stupaca (`AS`) nisu bitni, ali stupci moraju biti **točno oni iz zadatka, tim redoslijedom**.
+* **✏️ PITANJE** – odgovor napišite u komentar (redak koji počinje s `--`).
+
+Funkcija `provjeri` samo čita podatke i uspoređuje sažetke (md5) rezultata – točna rješenja nisu zapisana u bazi.
 
 ## Cjeline
 
-| # | Cjelina | Podaci | ≈ min |
+| # | Cjelina | Zadaci | ≈ min |
 |---|---|---|---|
-| 0 | Priprema okruženja | – | 5 |
-| 1 | Kvaliteta podataka – brzi pregled | automobili | 7 |
-| 2 | Otkrivanje nedostajućih vrijednosti | Titanic | 5 |
-| 3 | Vrste nedostajanja: MCAR, MAR, MNAR | Titanic | 10 |
-| 4 | Brisanje nedostajućih vrijednosti | Titanic | 6 |
-| 5 | Imputacija nedostajućih vrijednosti | Titanic | 12 |
-| 6 | Nedostajuće vrijednosti u vremenskim nizovima | kvaliteta zraka | 10 |
-| 7 | Ekstremne vrijednosti – otkrivanje i obrada | niz s predavanja | 10 |
-| 8 | Ekstremne vrijednosti na stvarnim podacima | automobili | 13 |
-| 9 | ⭐ Završni zadatak: od sirovih do očišćenih podataka | automobili | 12 + doma |
+| 0 | Priprema – provjera veze i funkcije `provjeri` | 0 | 5 |
+| 1 | `SELECT`, alias (`AS`) i `DISTINCT` | 1.1 – 1.3 | 8 |
+| 2 | `WHERE`, `AND` / `OR` / `NOT` i `NULL` | 2.1 – 2.4 | 10 |
+| 3 | `LIKE`, `IN`, `BETWEEN`, `ORDER BY` i `LIMIT` | 3.1 – 3.4 | 12 |
+| 4 | Agregatne funkcije, `GROUP BY` i `HAVING` | 4.1 – 4.5 | 14 |
+| 5 | Spajanje tablica (`JOIN`) | 5.1 – 5.4 | 14 |
+| 6 | Podupiti i skupovni operatori | 6.1 – 6.3 | 10 |
+| 7 | ⭐ Dodatni zadaci | 7.1 – 7.4 | za brže ili doma |
 
-Zadaci označeni s ⭐ nisu obavezni na satu. **Završni zadatak (cjelina 9)** započinjemo na satu, a dovršavate ga samostalno kod kuće.
-Ne predaje se – ćelija s provjerom za svaki korak ispisuje je li točan.
+Zadaci ne ovise jedan o drugome – ako zapnete, prijeđite na sljedeći. Zadaci s ⭐ nisu obavezni i ne predaju se.
 
-## Izvori podataka
+## Baza `transactional`
 
-* Titanic – [Kaggle: Titanic – Machine Learning from Disaster](https://www.kaggle.com/c/titanic)
-* Kvaliteta zraka – [Kaggle: Air Quality Data in India (2015–2020)](https://www.kaggle.com/datasets/rohanrao/air-quality-data-in-india), Vopani (Rohan Rao)
-* Automobili – [Kaggle: Car Features and MSRP](https://www.kaggle.com/datasets/CooperUnion/cardataset), CooperUnion
-* Slike u mapi `slike/` i dio primjera prilagođeni su iz Kaggle bilježnice *A Guide to Handling Missing values in Python* (Parul Pandey).
+Generirani (ali za sve jednaki) podaci web-trgovine: 10 kategorija, 50 proizvoda, 104 kupca, 512 narudžbi (1. 1. 2024. – 30. 9. 2026.), 1333 stavke, uplate i pošiljke.
+Dio podataka je namjerno „neuredan” (npr. države i gradovi pisani na više načina) – to ćemo čistiti na idućim vježbama.
+
+| Tablica | Stupci |
+|---|---|
+| `category` | `id_category` PK, `category_name` |
+| `product` | `id_product` PK, `category_id` FK, `sku`, `product_name`, `price`, `active`, `created_at` |
+| `customer` | `id_customer` PK, `first_name`, `last_name`, `email`, `phone`, `address`, `city`, `country`, `created_at`, `updated_at` |
+| `customer_order` | `id_customer_order` PK, `customer_id` FK, `order_date`, `status` |
+| `order_item` | `id_order_item` PK, `customer_order_id` FK, `product_id` FK, `quantity`, `unit_price` |
+| `payment` | `id_payment` PK, `customer_order_id` FK, `payment_date`, `payment_method`, `amount`, `status` |
+| `shipment` | `id_shipment` PK, `customer_order_id` FK, `shipment_date`, `delivery_date`, `carrier`, `tracking_number`, `status` |
