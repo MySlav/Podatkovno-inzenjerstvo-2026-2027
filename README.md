@@ -11,8 +11,9 @@ Za svaku vježbu postoji zasebna mapa s materijalima: Jupyter bilježnice, SQL s
 | [`EX_5/`](EX_5/) | Dimenzijsko modeliranje: star shema, snowflake i SCD | Jupyter pod |
 | [`EX_6/`](EX_6/) | Osnove SQL-a u PostgreSQL-u | SQL pod |
 | [`EX_7/`](EX_7/) | Nedostajuće vrijednosti i ekstremne vrijednosti (outlieri) | Jupyter pod |
+| [`EX_9/`](EX_9/) | Napredni SQL: JOIN, podupiti, CTE, rekurzija i PIVOT | SQL pod |
 
-Nove vježbe dodavat će se tijekom semestra u nove mape (`EX_8/`, `EX_9/` …), pa prije svake vježbe povucite najnoviju verziju (vidi dolje).
+Nove vježbe dodavat će se tijekom semestra u nove mape (`EX_10/`, `EX_11/` …), pa prije svake vježbe povucite najnoviju verziju (vidi dolje).
 
 ## Struktura repozitorija
 
