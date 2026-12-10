@@ -12,8 +12,9 @@ Za svaku vježbu postoji zasebna mapa s materijalima: Jupyter bilježnice, SQL s
 | [`EX_6/`](EX_6/) | Osnove SQL-a u PostgreSQL-u | SQL pod |
 | [`EX_7/`](EX_7/) | Nedostajuće vrijednosti i ekstremne vrijednosti (outlieri) | Jupyter pod |
 | [`EX_9/`](EX_9/) | Napredni SQL: JOIN, podupiti, CTE, rekurzija i PIVOT | SQL pod |
+| [`EX_10/`](EX_10/) | Napredni SQL: window funkcije, ROLLUP / CUBE i plan izvršavanja | SQL pod |
 
-Nove vježbe dodavat će se tijekom semestra u nove mape (`EX_10/`, `EX_11/` …), pa prije svake vježbe povucite najnoviju verziju (vidi dolje).
+Nove vježbe dodavat će se tijekom semestra u nove mape (`EX_11/`, `EX_12/` …), pa prije svake vježbe povucite najnoviju verziju (vidi dolje).
 
 ## Struktura repozitorija
 
