@@ -1,0 +1,17 @@
+kupac_id,ime,izvor,drzava,grad,postanski_broj,datum_registracije
+1,Ana Kovač,telefon,Hrvatska,Zagreb,10000,05.03.2026.
+2,John Smith,partner,U.S.A.,New York,10001,08/12/2025
+3,Marko Perić,web,HR,zagreb ,10000,2026-01-20
+4,Emily Brown,partner,USA,Boston,02108,03/22/2026
+5,Petra Novak,telefon,Croatia,SPLIT,21000,17.11.2025.
+6,Ivan Babić,web,hrvatska ,Rijeka,51000,2025-12-01
+7,Michael Johnson,partner,United States,N. York,10001,04/07/2026
+8,Lena Müller,web,Germany,Berlin,10115,2026-02-14
+9,Iva Šimić,telefon,HR,Osijek,31000,02.01.2026.
+10,Sarah Davis,web,SAD,Boston,02108,2025-10-30
+11,Jonas Weber,telefon,Njemačka,berlin,10117,11.02.2026.
+12,Luka Horvat,web,Hrvatska,Zagreb ,10000,2026-03-01
+13,David Miller,partner,us,New York ,10001,01/05/2026
+14,Ema Jurić,telefon,Hrvatska,Split,21000,30.09.2025.
+15,Anna Schmidt,web,DE,München,80331,2025-12-24
+16,Petar Kovačević,web,croatia,ZAGREB,10000,2026-01-08
